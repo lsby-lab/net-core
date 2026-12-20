@@ -1,6 +1,6 @@
 {
   "name": "@lsby/net-core",
-  "version": "0.14.22",
+  "version": "0.15.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/lsby/net-core.git"
@@ -71,7 +71,7 @@
     "@types/express": "^5.0.6",
     "express": "^5.2.1",
     "typescript": "^5.9.3",
-    "zod": "3.24.2"
+    "zod": "^4.2.0"
   },
   "packageManager": "pnpm@9.7.1"
 }
