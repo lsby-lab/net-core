@@ -16,7 +16,7 @@ let json解析中间件 = express.json({})
 
 // 继承`插件`抽象类, 写一个自己的类
 let 错误类型描述 = z.object({ code: z.literal(400), data: z.string() })
-export class 我的JSON解析插件<Result extends z.AnyZodObject> extends 插件<
+export class 我的JSON解析插件<Result extends z.ZodObject> extends 插件<
   typeof 错误类型描述,
   z.ZodObject<{ json: Result }>
 > {

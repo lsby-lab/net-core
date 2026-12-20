@@ -16,8 +16,8 @@ import { 接口逻辑正确类型, 接口逻辑错误类型 } from './interface-
 export abstract class 接口返回器<
   实现错误类型 extends 接口逻辑错误类型,
   实现正确类型 extends 接口逻辑正确类型,
-  接口错误类型Zod extends z.ZodTypeAny,
-  接口正确类型Zod extends z.ZodTypeAny,
+  接口错误类型Zod extends z.ZodType<any>,
+  接口正确类型Zod extends z.ZodType<any>,
 > {
   declare protected readonly __类型保持符号?: [实现错误类型, 实现正确类型, 接口错误类型Zod, 接口正确类型Zod]
 

@@ -35,8 +35,8 @@ export let ArraySchemaZod = z.object({
 export let ObjectSchemaRefZod = z.object({ type: z.literal('object'), $ref: http路径.optional() })
 export let ObjectSchemaPropZod = z.object({
   type: z.literal('object'),
-  properties: z.record(JSONSchemaZod),
+  properties: z.record(z.string(), JSONSchemaZod),
   required: z.string().array().optional(),
-  definitions: z.record(JSONSchemaZod).optional(),
+  definitions: z.record(z.string(), JSONSchemaZod).optional(),
 })
 export let ObjectSchemaZod = z.union([ObjectSchemaPropZod, ObjectSchemaRefZod])

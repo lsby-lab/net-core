@@ -5,8 +5,8 @@ import { 插件 } from '../interface/interface-plugin'
 import { 请求附加参数类型 } from '../types/types'
 
 export class 自定义插件<
-  错误类型描述 extends z.ZodObject<{ code: z.ZodLiteral<number>; data: z.ZodTypeAny }> | z.ZodNever,
-  正确类型描述 extends z.AnyZodObject,
+  错误类型描述 extends z.ZodObject<{ code: z.ZodLiteral<number>; data: z.ZodType<any> }> | z.ZodNever,
+  正确类型描述 extends z.ZodObject,
 > extends 插件<错误类型描述, 正确类型描述> {
   public constructor(
     错误类型描述: 错误类型描述,

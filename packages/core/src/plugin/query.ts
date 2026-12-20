@@ -8,7 +8,7 @@ import { 任意同步或异步插件, 取插件正确ts类型, 插件, 解包插
 
 let 错误类型描述 = z.object({ code: z.literal(400), data: z.string() })
 
-export class Query参数解析插件<Result extends z.AnyZodObject> extends 插件<
+export class Query参数解析插件<Result extends z.ZodObject> extends 插件<
   typeof 错误类型描述,
   z.ZodObject<{ query: Result }>
 > {

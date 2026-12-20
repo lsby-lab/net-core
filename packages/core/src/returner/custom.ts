@@ -5,10 +5,10 @@ import { 接口返回器 } from '../interface/interface-returner'
 import { 请求附加参数类型 } from '../types/types'
 
 export class 自定义接口返回器<
-  实现错误类型Zod extends z.ZodTypeAny,
-  实现正确类型Zod extends z.ZodTypeAny,
-  接口错误类型Zod extends z.ZodTypeAny,
-  接口正确类型Zod extends z.ZodTypeAny,
+  实现错误类型Zod extends z.ZodType<any>,
+  实现正确类型Zod extends z.ZodType<any>,
+  接口错误类型Zod extends z.ZodType<any>,
+  接口正确类型Zod extends z.ZodType<any>,
 > extends 接口返回器<z.infer<实现错误类型Zod>, z.infer<实现正确类型Zod>, 接口错误类型Zod, 接口正确类型Zod> {
   public constructor(
     private 实现错误类型Zod: 实现错误类型Zod,

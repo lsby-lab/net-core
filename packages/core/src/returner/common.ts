@@ -11,8 +11,8 @@ import { 请求附加参数类型 } from '../types/types'
  * 请求解析、校验或鉴权失败应由插件使用非2xx状态码直接返回，不会进入本返回器。
  */
 export class 常用接口返回器<
-  实现错误类型Zod extends z.ZodTypeAny,
-  实现正确类型Zod extends z.ZodTypeAny,
+  实现错误类型Zod extends z.ZodType<any>,
+  实现正确类型Zod extends z.ZodType<any>,
 > extends 接口返回器<
   z.infer<实现错误类型Zod> | { 错误: z.infer<实现错误类型Zod>; 详情: string },
   z.infer<实现正确类型Zod>,
@@ -76,7 +76,7 @@ export class 常用接口返回器<
 
         let 返回数据: { status: 'fail'; data: z.TypeOf<实现错误类型Zod>; detail?: string } = {
           status: 'fail' as const,
-          data: 校验结果.data as z.TypeOf<实现错误类型Zod>,
+          data: 校验结果.data,
         }
         if (详情 !== void 0) {
           返回数据.detail = 详情
@@ -97,7 +97,7 @@ export class 常用接口返回器<
           throw new Error(`结果无法通过校验`)
         }
 
-        let 返回数据 = { status: 'success' as const, data: 校验结果.data as z.TypeOf<实现正确类型Zod> }
+        let 返回数据 = { status: 'success' as const, data: 校验结果.data }
         void log.trace('最终结果: %o', JSON.stringify(递归截断字符串(返回数据)))
         res.send(返回数据)
 

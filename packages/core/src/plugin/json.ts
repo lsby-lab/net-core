@@ -9,35 +9,39 @@ import { 任意同步或异步插件, 取插件正确ts类型, 插件, 解包插
 
 let 错误类型描述 = z.object({ code: z.literal(400), data: z.string() })
 
-export class JSON参数解析插件<Result extends z.AnyZodObject> extends 插件<
+export class JSON参数解析插件<Result extends z.ZodObject> extends 插件<
   typeof 错误类型描述,
-  z.ZodObject<{ json: Result }>
+  z.ZodObject<{ json: z.ZodType<z.infer<Result>> }>
 > {
   public constructor(t: Result, opt: Parameters<typeof express.json>[0]) {
-    super(错误类型描述, z.object({ json: t }), async (req, res, 附加参数) => {
-      let log = 附加参数.log.extend(JSON参数解析插件.name)
+    super(
+      错误类型描述,
+      z.object({ json: t }) as unknown as z.ZodObject<{ json: z.ZodType<z.infer<Result>> }>,
+      async (req, res, 附加参数) => {
+        let log = 附加参数.log.extend(JSON参数解析插件.name)
 
-      let 中间件错误 = await new Promise<unknown>((pRes) =>
-        express.json(opt)(req, res, (err) => {
-          pRes(err ?? null)
-        }),
-      )
-      if (中间件错误 !== null) {
-        await log.warn('JSON 中间件解析失败：%o', String(中间件错误))
-        return new Left({ code: 400, data: `JSON 解析失败: ${String(中间件错误)}` })
-      }
+        let 中间件错误 = await new Promise<unknown>((pRes) =>
+          express.json(opt)(req, res, (err) => {
+            pRes(err ?? null)
+          }),
+        )
+        if (中间件错误 !== null) {
+          await log.warn('JSON 中间件解析失败：%o', String(中间件错误))
+          return new Left({ code: 400, data: `JSON 解析失败: ${String(中间件错误)}` })
+        }
 
-      await log.trace('准备解析 JSON 参数：%o', JSON.stringify(递归截断字符串(req.body)))
-      let parseResult = t.safeParse(req.body)
+        await log.trace('准备解析 JSON 参数：%o', JSON.stringify(递归截断字符串(req.body)))
+        let parseResult = t.safeParse(req.body)
 
-      if (parseResult.success === false) {
-        await log.warn('解析 JSON 参数失败：%o', JSON.stringify(parseResult.error))
-        return new Left({ code: 400, data: format('解析 JSON 失败: %o', JSON.stringify(parseResult.error)) })
-      }
+        if (parseResult.success === false) {
+          await log.warn('解析 JSON 参数失败：%o', JSON.stringify(parseResult.error))
+          return new Left({ code: 400, data: format('解析 JSON 失败: %o', JSON.stringify(parseResult.error)) })
+        }
 
-      await log.trace('成功解析 JSON 参数')
-      return new Right({ json: parseResult.data })
-    })
+        await log.trace('成功解析 JSON 参数')
+        return new Right({ json: parseResult.data })
+      },
+    )
   }
 }
 

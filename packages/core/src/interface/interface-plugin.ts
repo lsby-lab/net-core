@@ -18,8 +18,8 @@ import type { 接口逻辑 } from './interface-logic'
  * - 常用返回器会以HTTP 200承载接口逻辑的Left和Right，自定义返回器可以采用其他HTTP语义
  */
 export class 插件<
-  错误结果 extends z.ZodObject<{ code: z.ZodLiteral<number>; data: z.ZodTypeAny }> | z.ZodNever,
-  正确结果 extends z.AnyZodObject,
+  错误结果 extends z.ZodObject<{ code: z.ZodLiteral<number>; data: z.ZodType<any> }> | z.ZodNever,
+  正确结果 extends z.ZodObject,
 > {
   declare protected readonly __类型保持符号?: [错误结果, 正确结果]
 

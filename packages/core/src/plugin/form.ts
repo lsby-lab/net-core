@@ -18,7 +18,7 @@ let 文件Schema = z.object({
   buffer: z.instanceof(Buffer),
 })
 
-export class Form参数解析插件<Result extends z.AnyZodObject> extends 插件<
+export class Form参数解析插件<Result extends z.ZodObject> extends 插件<
   typeof 错误类型描述,
   z.ZodObject<{ form: z.ZodObject<{ data: Result; files: z.ZodArray<typeof 文件Schema> }> }>
 > {

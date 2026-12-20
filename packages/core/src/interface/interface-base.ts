@@ -1,4 +1,4 @@
-import { 空对象 } from '../types/types'
+import { 兼容空对象, 空对象 } from '../types/types'
 import { 接口逻辑, 接口逻辑Base } from './interface-logic'
 import {
   任意接口返回器,
@@ -28,7 +28,9 @@ export class 接口<
     any,
     空对象,
     获得接口返回器实现错误类型<接口返回器类型>,
-    获得接口返回器实现正确类型<接口返回器类型>,
+    Record<string, never> extends 获得接口返回器实现正确类型<接口返回器类型>
+      ? 兼容空对象
+      : 获得接口返回器实现正确类型<接口返回器类型>,
     any,
     any
   >,

@@ -6,25 +6,18 @@ import { 任意同步或异步插件, 插件, 解包插件 } from '../interface/
 
 let 错误类型描述 = z.never()
 
-export class WebSocket插件<后推前信息 extends z.ZodTypeAny, 前推后信息 extends z.ZodTypeAny> extends 插件<
+export class WebSocket插件<后推前信息 extends z.ZodType<any>, 前推后信息 extends z.ZodType<any>> extends 插件<
   typeof 错误类型描述,
   z.ZodObject<{
     ws操作: z.ZodUnion<
       [
         z.ZodObject<{
-          发送ws信息: z.ZodFunction<z.ZodTuple<[后推前信息], null>, z.ZodPromise<z.ZodVoid>>
-          监听ws信息: z.ZodFunction<
-            z.ZodTuple<
-              [z.ZodFunction<z.ZodTuple<[前推后信息], null>, z.ZodPromise<z.ZodVoid>>, z.ZodType<集线器监听器宿主>],
-              null
-            >,
-            z.ZodPromise<z.ZodVoid>
+          发送ws信息: z.ZodType<(信息: z.infer<后推前信息>) => Promise<void>>
+          监听ws信息: z.ZodType<
+            (监听器: (信息: z.infer<前推后信息>) => Promise<void>, 宿主: 集线器监听器宿主) => Promise<void>
           >
-          关闭ws连接: z.ZodFunction<z.ZodTuple<[], null>, z.ZodPromise<z.ZodVoid>>
-          设置清理函数: z.ZodFunction<
-            z.ZodTuple<[z.ZodFunction<z.ZodTuple<[], null>, z.ZodPromise<z.ZodVoid>>], null>,
-            z.ZodPromise<z.ZodVoid>
-          >
+          关闭ws连接: z.ZodType<() => Promise<void>>
+          设置清理函数: z.ZodType<(清理函数: () => Promise<void>) => Promise<void>>
         }>,
         z.ZodNull,
       ]
@@ -37,13 +30,12 @@ export class WebSocket插件<后推前信息 extends z.ZodTypeAny, 前推后信�
       z.object({
         ws操作: z
           .object({
-            发送ws信息: z.function(z.tuple([后推前信息描述]), z.promise(z.void())),
-            监听ws信息: z.function(
-              z.tuple([z.function(z.tuple([前推后信息描述]), z.promise(z.void())), z.instanceof(集线器监听器宿主)]),
-              z.promise(z.void()),
-            ),
-            关闭ws连接: z.function(z.tuple([]), z.promise(z.void())),
-            设置清理函数: z.function(z.tuple([z.function(z.tuple([]), z.promise(z.void()))]), z.promise(z.void())),
+            发送ws信息: z.custom<(信息: z.infer<后推前信息>) => Promise<void>>((v) => typeof v === 'function'),
+            监听ws信息: z.custom<
+              (监听器: (信息: z.infer<前推后信息>) => Promise<void>, 宿主: 集线器监听器宿主) => Promise<void>
+            >((v) => typeof v === 'function'),
+            关闭ws连接: z.custom<() => Promise<void>>((v) => typeof v === 'function'),
+            设置清理函数: z.custom<(清理函数: () => Promise<void>) => Promise<void>>((v) => typeof v === 'function'),
           })
           .or(z.null()),
       }),
@@ -63,7 +55,7 @@ export class WebSocket插件<后推前信息 extends z.ZodTypeAny, 前推后信�
 
         return new Right({
           ws操作: {
-            async 发送ws信息(信息: 后推前信息): Promise<void> {
+            async 发送ws信息(信息: z.infer<后推前信息>): Promise<void> {
               if (ws句柄 === null) {
                 ws句柄 = await WebSocket管理器.获得ws句柄(wsId)
               }

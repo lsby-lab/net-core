@@ -8,7 +8,7 @@ import { 接口返回器 } from '../interface/interface-returner'
 import { 请求附加参数类型 } from '../types/types'
 
 export class 文件流式下载返回器<
-  实现错误类型Zod extends z.ZodTypeAny,
+  实现错误类型Zod extends z.ZodType<any>,
   实现正确类型Zod extends z.ZodObject<{
     data: z.ZodType<Readable>
     filename: z.ZodOptional<z.ZodString>
@@ -51,7 +51,7 @@ export class 文件流式下载返回器<
           throw new Error(`结果无法通过校验`)
         }
 
-        let 返回数据 = { status: 'fail' as const, data: 校验结果.data as z.TypeOf<实现错误类型Zod> }
+        let 返回数据 = { status: 'fail' as const, data: 校验结果.data }
         void log.trace('最终结果: %o', JSON.stringify(递归截断字符串(返回数据)))
         res.send(返回数据)
 
